@@ -1,3 +1,11 @@
+# Warning
+Dont use this as long as you can read this line this howto does **not** succeed.
+It is just a draft for myself at the moment.
+As soon as it works, this Warning will be deleted.
+# Base
+* Very good Video by Andreas Spies https://youtu.be/8vC3D19e_Ac uses SD-Card Copier of Raspi-Desktop, which I have no access to.
+* https://www.element14.com/community/community/raspberry-pi/blog/2019/08/30/quick-sd-to-ssd-on-the-pi-4 mentions the sensibility of Partition-UUIDs.
+
 # Environment
 * Laptop with Linux-Mint (I have a Mint, other distros may work the same way. - Not tested)
 * Raspberry Pi 4 connected via network cable to your router
@@ -121,7 +129,20 @@ sda           8:0    0 298,1G  0 disk
 ```
 
 Today I have `mmcblk0` for the card and `sdb` for the USB-Drive.
-Check in the MOUNTPOINT-column, that there is no mountpoint displayed to make sure that no partitions of the devices are mounted.
+* Check in the MOUNTPOINT-column, that there is no mountpoint displayed to make sure that no partitions of the devices are mounted.
+* Check **very carefully** that you do not mix up with the harddisk of you laptop. I have sda for the builtin harddisk. You can see this because it has mountpoints in your local filesystem. If you are not careful here, you will destroy your laptop-data within a second.
+* Also be aware that all data on your USB-Drive will be lost. It will be completely replaced by the content of the SD-Card.
+```
+stephan@spmint1 ~/Downloads $ sudo dd bs=1G if=/dev/mmcblk0 of=/dev/sdb status=progress
+```
+
+# No Success
+* After plugging the fresh copied USB-Drive to the Raspi, the Raspi did not boot successfully.
+* Additionally the network of the whole router became very slow.
+* One single time I managed to ssh into the Raspi, but after a few second the connection goes to freeze.
+### Reason?
+Might be that dd does not change anything during copy. Neihter volume UUID nor the UUIDs of the partitions.
+Perhaps these UUID collisions mess up the boot process and/or the network behavior
 
 
 

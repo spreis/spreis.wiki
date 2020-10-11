@@ -93,12 +93,12 @@ sudo raspi-config
 ```
 sudo reboot
 ```
-If successful, we are finished on the raspi for now.
+If successful, we are finished on the raspi for now. Remember, it may have a new DNS Hostname.
 ```
 sudo poweroff
 ```
 We now return to the laptop to copy the customized Raspian to your USB-Drive.
-# Writing Cutomized Raspian to the OSB-Drive
+# Writing Cutomized Raspian to the USB-Drive
 I do this on my laptop using the `dd` command, because I dont have a HDMI-Cable and cannot use the graphical copy-tool of the raspi for copying the SD-Card.
 * Remove the SD-Card from your Raspi and insert it into your laptop again.
 * Also plug in your USB-Drive to your Laptop.

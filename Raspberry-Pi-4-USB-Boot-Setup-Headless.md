@@ -152,3 +152,14 @@ stephan@spmint1 ~ $ blkid
 /dev/sdb1: LABEL="boot" UUID="997C-A34A" TYPE="vfat" PARTUUID="8c111d58-01"
 /dev/sdb2: LABEL="rootfs" UUID="05c2c54d-f13e-4442-bf69-70e99c3d748d" TYPE="ext4" PARTUUID="8c111d58-02"
 ```
+After changing UUIDS with gparted the UUIDS were changed but not the PARTUUIDs:
+```
+stephan@spmint1 ~ $ blkid
+/dev/mmcblk0p1: LABEL="boot" UUID="997C-A34A" TYPE="vfat" PARTUUID="8c111d58-01"
+/dev/mmcblk0p2: LABEL="rootfs" UUID="05c2c54d-f13e-4442-bf69-70e99c3d748d" TYPE="ext4" PARTUUID="8c111d58-02"
+/dev/sda1: UUID="cdc759fe-81e7-4bdc-a6d7-02dcc40c6c6a" TYPE="ext4" PARTUUID="930f7670-01"
+/dev/sda5: UUID="6145d277-a74f-4eeb-be91-79fa61edaddb" TYPE="swap" PARTUUID="930f7670-05"
+/dev/sdb1: LABEL="boot" UUID="0141-30C6" TYPE="vfat" PARTUUID="8c111d58-01"
+/dev/sdb2: LABEL="rootfs" UUID="db9b4869-57ca-421e-a62f-a09aaf474daa" TYPE="ext4" PARTUUID="8c111d58-02"
+```
+

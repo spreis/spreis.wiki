@@ -240,3 +240,7 @@ pi@w4home:~ $
 ### Keystroke-Echo-In-Terminal
 :( Does occur again.
 
+#### Keystroke-Echo-Network-Problem solved now
+When the cable from the Raspi to the USB-SSD lies across the router with the WLAN-Antenna, the transmission does not get better.
+
+Now Raspi, cable and disk away from router, problem never occured again.

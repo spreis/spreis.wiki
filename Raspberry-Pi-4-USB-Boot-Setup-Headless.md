@@ -218,4 +218,24 @@ After boot from SD-Card, plugged USB-Drive to blue USB-Connector:
 ...just to follow the instructions (and those from Andreas Spiess) striktly - perhaps RasianOS has gone worse in this point.
 * Then called `sudo rpi-clone -l sda` from the Repo above.
 * Removed SD-Card plugged to black USB-Connector
+
 Result: It booted and it seemed to not worse than before. Keystroke echo seems better, even not perfect.
+
+### Speed
+Found a test on https://www.junian.net/tech/raspberry-pi-slow-usb-drive-write-speed/
+
+My values before changing anything:
+```
+pi@w4home:~ $ dd if=/dev/zero of=test.bin bs=10M count=100
+100+0 Datensätze ein
+100+0 Datensätze aus
+1048576000 bytes (1,0 GB, 1000 MiB) copied, 32,0465 s, 32,7 MB/s
+pi@w4home:~ $ dd of=/dev/zero if=test.bin bs=10M
+100+0 Datensätze ein
+100+0 Datensätze aus
+1048576000 bytes (1,0 GB, 1000 MiB) copied, 1,78368 s, 588 MB/s
+pi@w4home:~ $ 
+```
+
+
+

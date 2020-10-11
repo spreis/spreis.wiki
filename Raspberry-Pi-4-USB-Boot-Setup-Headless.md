@@ -13,8 +13,8 @@ stephan@spmint1 ~/Downloads $ ls -l *.img
 -rw-r--r-- 1 stephan stephan 7352614912 Aug 20 12:09 2020-08-20-raspios-buster-armhf-full.img
 stephan@spmint1 ~/Downloads $ 
 ```
-# Making Bootable SD-Card
-* Insert SD-Card into the laptop.
+# Making A Bootable SD-Card
+* Insert your SD-Card into the laptop. During this process all data on this SD-Card will be replaced by RaspiOS. **All data** on this SD-Card will be **lost**.
 ### Determine the Device Name
 
 Use `lsblk`:
@@ -45,8 +45,18 @@ Today the name we need is `mmcblk0`.
 ```
 stephan@spmint1 ~/Downloads $ cd ~/Downloads/
 stephan@spmint1 ~/Downloads $ sudo dd bs=500M if=2020-08-20-raspios-buster-armhf-full.img of=/dev/mmcblk0 status=progress
-
 ```
+# Customize Your SD-Card before Boot
+Still on your laptop.
+* Eject the SD-Card
+* Insert the SD-Card again, so the filesytems of both partitions are mounted and appear in your file manager.
+
+In the root directory of the `boot`-Partition of the SD-Card create two empty files:
+```
+stephan@spmint1 ~ $ cd /media/stephan/boot/
+stephan@spmint1 /media/stephan/boot $ touch vnc ssh
+```
+
 
 
 

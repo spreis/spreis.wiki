@@ -191,3 +191,16 @@ stephan@spmint1 ~ $ blkid
 > mlabel -s -n :: -i /dev/sdb1  00:00:00    ( ERFOLG )
 >      	
 > Volume label is boot 
+
+# Still not good
+### Plugging USB-Drive to blue connectors
+No connection possible via ssh:
+```
+stephan@spmint1 ~ $ ssh pi@w4home.fritz.box
+ssh: connect to host w4home.fritz.box port 22: No route to host
+```
+### Plugging USB-Drive to black connectors
+* ssh-Connect succeeds at first sight, but is slow and sticky.
+* The whole home-network becomes slow
+* wifi-connection from router to network goes down sometimes.
+

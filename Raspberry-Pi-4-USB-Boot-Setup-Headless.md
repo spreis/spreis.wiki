@@ -1,6 +1,6 @@
 # Environment
-* Laptop with Linux-Mint
-* Raspberry Pi 4
+* Laptop with Linux-Mint (I have a Mint, other distros may work the same way. - Not tested)
+* Raspberry Pi 4 connected via network cable to your router
 * SD-Card
 * USB-Drive
 # Download Image
@@ -46,7 +46,7 @@ Today the name we need is `mmcblk0`.
 stephan@spmint1 ~/Downloads $ cd ~/Downloads/
 stephan@spmint1 ~/Downloads $ sudo dd bs=500M if=2020-08-20-raspios-buster-armhf-full.img of=/dev/mmcblk0 status=progress
 ```
-# Customize Your SD-Card before Boot
+# Customize Your SD-Card before Boot on Raspberry Pi
 Still on your laptop.
 * Eject the SD-Card
 * Insert the SD-Card again, so the filesytems of both partitions are mounted and appear in your file manager.
@@ -56,6 +56,81 @@ In the root directory of the `boot`-Partition of the SD-Card create two empty fi
 stephan@spmint1 ~ $ cd /media/stephan/boot/
 stephan@spmint1 /media/stephan/boot $ touch vnc ssh
 ```
+# Customize Your RaspiOS after first Boot
+* Power off Raspi
+* Connect the network cable to your Raspi
+* Insert the SD-Card
+* Power on 
+Detect the IP-Address of the Raspi in your router or use the DNS-Name for login.
+After Raspi-Boot is finished, login as user `pi`, the factory default of the password is `raspberry`.
+```
+ssh pi@raspberrypi.fritz.box
+```
+Now, continue on your Raspi:
+Set
+* a nice DNS-Hostname,
+* Locale
+* your Timezone
+This is done with
+```
+sudo raspi-config
+```
+Then update Raspian
+```
+sudo apt update
+sudo apt upgrade -y
+sudo apt dist-upgrade -y
+```
+Now, continue on your Raspi:
+Set
+* Bootorder, if SD-Boot fails to USB (not network)
+This again is done with
+```
+sudo raspi-config
+```
+
+* Verify that your Raspi still boots successfully with this modifications.
+```
+sudo reboot
+```
+If successful, we are finished on the raspi for now.
+```
+sudo poweroff
+```
+We now return to the laptop to copy the customized Raspian to your USB-Drive.
+# Writing Cutomized Raspian to the OSB-Drive
+I do this on my laptop using the `dd` command, because I dont have a HDMI-Cable and cannot use the graphical copy-tool of the raspi for copying the SD-Card.
+* Remove the SD-Card from your Raspi and insert it into your laptop again.
+* Also plug in your USB-Drive to your Laptop.
+* Unmount all partitions of your USB-Drive **and** your SD-Card by pressing the **eject**-symbol of the all partitions of the SD-Card and the USB-Drive in your file manager.
+Again we use `lsblk`-Command for finding out the device names of the SD-Card and the USB-Drive.
+```
+stephan@spmint1 ~ $ lsblk
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
+sdb           8:16   0 223,6G  0 disk 
+├─sdb2        8:18   0  28,7G  0 part 
+└─sdb1        8:17   0   256M  0 part 
+mmcblk0     179:0    0  28,9G  0 disk 
+├─mmcblk0p1 179:1    0   256M  0 part 
+└─mmcblk0p2 179:2    0  28,7G  0 part 
+sr0          11:0    1  1024M  0 rom  
+sda           8:0    0 298,1G  0 disk 
+├─sda2        8:2    0     1K  0 part 
+├─sda5        8:5    0   7,9G  0 part [SWAP]
+└─sda1        8:1    0 290,2G  0 part /
+```
+
+Today I have `mmcblk0` for the card and `sdb` for the USB-Drive.
+Check in the MOUNTPOINT-column, that there is no mountpoint displayed to make sure that no partitions of the devices are mounted.
+
+
+
+
+
+
+
+
+
 
 
 

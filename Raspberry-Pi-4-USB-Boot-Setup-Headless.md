@@ -211,3 +211,11 @@ ssh: connect to host w4home.fritz.box port 22: No route to host
 After boot from SD-Card, plugged USB-Drive to blue USB-Connector:
 * Network becomes slow
 * Teminal echoes with delay again.
+
+## Googling again
+* Found nice copy-script, which seemed to work: https://notenoughtech.com/raspberry-pi/how-to-boot-raspberry-pi-4-from-usb/ from GitHub-Repo https://github.com/billw2/rpi-clone.git
+### Used Eeprom from 2020-06-15
+...just to follow the instructions (and those from Andreas Spiess) striktly - perhaps RasianOS has gone worse in this point.
+* Then called `sudo rpi-clone -l sda` from the Repo above.
+* Removed SD-Card plugged to black USB-Connector
+Result: It booted and it seemed to not worse than before. Keystroke echo seems better, even not perfect.

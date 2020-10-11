@@ -237,5 +237,6 @@ pi@w4home:~ $ dd of=/dev/zero if=test.bin bs=10M
 pi@w4home:~ $ 
 ```
 
-
+### Keystroke-Echo-In-Terminal
+:( Does occur again.
 

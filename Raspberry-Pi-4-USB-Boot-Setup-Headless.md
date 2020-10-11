@@ -1,6 +1,6 @@
 # Warning
 Dont use this as long as you can read this line this howto does **not** succeed.
-It is just a draft for myself at the moment.
+It is just a draft for myself at the moment not to get lost during error analyses.
 As soon as it works, this Warning will be deleted.
 # Base
 * Very good Video by Andreas Spies https://youtu.be/8vC3D19e_Ac uses SD-Card Copier of Raspi-Desktop, which I have no access to.
@@ -200,7 +200,10 @@ stephan@spmint1 ~ $ ssh pi@w4home.fritz.box
 ssh: connect to host w4home.fritz.box port 22: No route to host
 ```
 ### Plugging USB-Drive to black connectors
-* ssh-Connect succeeds at first sight, but is slow and sticky.
+* ssh-Connect succeeds at first sight, but is slow and sticky. Keystrokes echo comes sometimes with huge delay. `htop` screen refreshing slow.
 * The whole home-network becomes slow
-* wifi-connection from router to network goes down sometimes.
+* wifi-connection from router to laptop goes down sometimes.
+* `htop` and `vmstat` show low system load both
 
+### Booting from SD-Card again
+* ssh-Connect succeeds, keystrokes are echoed immediately.

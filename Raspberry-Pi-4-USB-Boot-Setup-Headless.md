@@ -142,19 +142,13 @@ stephan@spmint1 ~/Downloads $ sudo dd bs=1G if=/dev/mmcblk0 of=/dev/sdb status=p
 * One single time I managed to ssh into the Raspi, but after a few second the connection goes to freeze.
 ### Reason?
 Might be that dd does not change anything during copy. Neihter volume UUID nor the UUIDs of the partitions.
-Perhaps these UUID collisions mess up the boot process and/or the network behavior
+Perhaps these UUID collisions mess up the boot process and/or the network behavior.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
+stephan@spmint1 ~ $ blkid
+/dev/mmcblk0p1: LABEL="boot" UUID="997C-A34A" TYPE="vfat" PARTUUID="8c111d58-01"
+/dev/mmcblk0p2: LABEL="rootfs" UUID="05c2c54d-f13e-4442-bf69-70e99c3d748d" TYPE="ext4" PARTUUID="8c111d58-02"
+      ...
+/dev/sdb1: LABEL="boot" UUID="997C-A34A" TYPE="vfat" PARTUUID="8c111d58-01"
+/dev/sdb2: LABEL="rootfs" UUID="05c2c54d-f13e-4442-bf69-70e99c3d748d" TYPE="ext4" PARTUUID="8c111d58-02"
+```

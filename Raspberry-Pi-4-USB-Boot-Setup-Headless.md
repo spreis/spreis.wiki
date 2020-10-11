@@ -162,3 +162,32 @@ stephan@spmint1 ~ $ blkid
 /dev/sdb2: LABEL="rootfs" UUID="db9b4869-57ca-421e-a62f-a09aaf474daa" TYPE="ext4" PARTUUID="8c111d58-02"
 ```
 
+#### gparted says:
+> Eine zufällig erzeugte neue UUID auf ext4-Dateisystem auf /dev/sdb2 setzen  00:00:00    ( ERFOLG )
+>      	
+> /dev/sdb2 kalibrieren  00:00:00    ( ERFOLG )
+>      	
+> Pfad: /dev/sdb2 (Partition)
+> Anfang: 532480
+> Ende: 60653567
+> Größe: 60121088 (28.67 GiB)
+> UUID auf /dev/sdb2 auf einen neuen, zufälligen Wert setzen  00:00:00    ( ERFOLG )
+>      	
+> tune2fs -U random /dev/sdb2  00:00:00    ( ERFOLG )
+>      	
+> tune2fs 1.42.13 (17-May-2015)
+
+> ========================================
+> Eine zufällig erzeugte neue UUID auf fat32-Dateisystem auf /dev/sdb1 setzen  00:00:00    ( ERFOLG )
+>      	
+> /dev/sdb1 kalibrieren  00:00:00    ( ERFOLG )
+>      	
+> Pfad: /dev/sdb1 (Partition)
+> Anfang: 8192
+> Ende: 532479
+> Größe: 524288 (256.00 MiB)
+> UUID auf /dev/sdb1 auf einen neuen, zufälligen Wert setzen  00:00:00    ( ERFOLG )
+>      	
+> mlabel -s -n :: -i /dev/sdb1  00:00:00    ( ERFOLG )
+>      	
+> Volume label is boot 

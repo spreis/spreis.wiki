@@ -202,8 +202,12 @@ ssh: connect to host w4home.fritz.box port 22: No route to host
 ### Plugging USB-Drive to black connectors
 * ssh-Connect succeeds at first sight, but is slow and sticky. Keystrokes echo comes sometimes with huge delay. `htop` screen refreshing slow.
 * The whole home-network becomes slow
-* wifi-connection from router to laptop goes down sometimes.
-* `htop` and `vmstat` show low system load both
+* wifi-connection from router to laptop goes down sometimes and it sometimes requests wifi-password again.
+* `htop` and `vmstat` show low system load both.
 
 ### Booting from SD-Card again
 * ssh-Connect succeeds, keystrokes are echoed immediately.
+### Plugged USB-Drive to blue USB-Connector:
+After boot from SD-Card, plugged USB-Drive to blue USB-Connector:
+* Network becomes slow
+* Teminal echoes with delay again.

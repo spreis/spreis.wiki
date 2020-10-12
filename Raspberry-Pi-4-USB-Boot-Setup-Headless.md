@@ -245,7 +245,7 @@ When the cable from the Raspi to the USB-SSD lies across the router with the WLA
 
 Now Raspi, cable and disk away from router, problem does not occur again.
 
-### USB 3 Test
+### USB 3 Test - Spinning Disk
 Raspi boots well, when USB-SSD is connect to the black USB connectors of the Raspi. Theses are the USB 2 ports.
 If the USB-SSD is connected to the blue USB connectors, Raspi does not boot correctly.
 Login with ssh is not possible, nor does it respond to `ping` command.
@@ -265,3 +265,8 @@ pi@w4home:/media/pi/Intenso/tmp $ dd of=/dev/zero if=test.bin bs=10M
 100+0 Datensätze aus
 1048576000 bytes (1,0 GB, 1000 MiB) copied, 1,70696 s, 614 MB/s
 ```
+
+### USB 3 Test - SSD Read/Write
+As the Raspi is not able to boot from the USB-SSD when it is connected to the blue USB-Connectors, the next test will be whether it is at least able to write to and to read from the SSD when it is connected to the blue.
+
+Therefore it is necessary to boot from SD-Card again.

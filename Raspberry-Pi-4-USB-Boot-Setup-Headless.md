@@ -243,4 +243,25 @@ pi@w4home:~ $
 #### Keystroke-Echo-Network-Problem solved now
 When the cable from the Raspi to the USB-SSD lies across the router with the WLAN-Antenna, the transmission does not get better.
 
-Now Raspi, cable and disk away from router, problem never occured again.
+Now Raspi, cable and disk away from router, problem does not occur again.
+
+### USB 3 Test
+Raspi boots well, when USB-SSD is connect to the black USB connectors of the Raspi. Theses are the USB 2 ports.
+If the USB-SSD is connected to the blue USB connectors, Raspi does not boot correctly.
+Login with ssh is not possible, nor does it respond to `ping` command.
+
+After a successful boot from USB-SSD (black connectors) another USB-Disk (spinning disk) is connected to the blue connector. It does not mount automatically, as I would expect, but after manual mount
+```
+sudo mount /dev/sdb1 /media/pi/Intenso/
+```
+it seems to work good and it is fast, faster even than the SSD.
+```
+pi@w4home:/media/pi/Intenso/tmp $ dd if=/dev/zero of=test.bin bs=10M count=100
+100+0 Datensätze ein
+100+0 Datensätze aus
+1048576000 bytes (1,0 GB, 1000 MiB) copied, 9,90093 s, 106 MB/s
+pi@w4home:/media/pi/Intenso/tmp $ dd of=/dev/zero if=test.bin bs=10M
+100+0 Datensätze ein
+100+0 Datensätze aus
+1048576000 bytes (1,0 GB, 1000 MiB) copied, 1,70696 s, 614 MB/s
+```

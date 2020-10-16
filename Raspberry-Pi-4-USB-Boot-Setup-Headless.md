@@ -295,3 +295,5 @@ Bus 001 Device 003: ID 125f:a88a A-DATA Technology Co., Ltd.
 Bus 001 Device 002: ID 2109:3431 VIA Labs, Inc. Hub
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ``` 
+Tried the thing with the quirk and additionally with `boot_delay=20` in `cmdline.txt`.
+### Still no success

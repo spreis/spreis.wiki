@@ -297,3 +297,10 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ``` 
 Tried the thing with the quirk and additionally with `boot_delay=20` in `cmdline.txt`.
 ### Still no success
+
+## Kiril Peyanski on 17/06/2020
+https://peyanski.com/official-raspberry-pi-4-usb-boot/
+
+The is a list of USB-SSDs which worked.
+Unfortunately my ADATA is not listed.
+

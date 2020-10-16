@@ -282,3 +282,16 @@ pi@w4home:/media/pi/rootfs/tmp $ dd of=/dev/zero if=test.bin bs=10M
 ```
 
 Writing is ten times faster than over USB2 while reading speed does not increase.
+
+## James Cambers
+
+Trying https://jamesachambers.com/raspberry-pi-4-usb-boot-config-guide-for-ssd-flash-drives/
+
+My Device is  `125f:a88a A-DATA`
+```
+pi@w4home:~ $ sudo lsusb
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 003: ID 125f:a88a A-DATA Technology Co., Ltd. 
+Bus 001 Device 002: ID 2109:3431 VIA Labs, Inc. Hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+``` 

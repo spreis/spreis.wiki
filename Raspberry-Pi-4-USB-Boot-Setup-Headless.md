@@ -307,3 +307,22 @@ https://peyanski.com/official-raspberry-pi-4-usb-boot/
 The is a list of USB-SSDs which worked.
 Unfortunately my ADATA is not listed.
 
+## James Cambers - 2nd try
+
+Trying https://jamesachambers.com/raspberry-pi-4-usb-boot-config-guide-for-ssd-flash-drives/
+
+The plan is to go with minimal image `2020-08-20-raspios-buster-armhf-lite.img` and use it on both:
+* SD-Card for `/boot` and 
+* SSD for `/`.
+Made **no** updates, **no** raspi-config.
+
+The EEprom-Updates were made several times during the lots of test in last days. So not doing it again.
+
+1. Boot from SD, with SSD not connected. Connect SSD after Raspi is up.
+1. Changed Part-UUID of SSD.
+1. Changed `/boot/cmdline.txt` starts now with `usb-storage.quirks=125f:a88a:u boot_delay=20`.
+1. Changed `/etc/fstab` with Part-UUID from SD-Card for `/boot` and Part-UUID of SSD for ´/´.
+
+
+
+

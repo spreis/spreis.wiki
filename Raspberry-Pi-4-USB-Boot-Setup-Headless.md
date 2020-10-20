@@ -323,6 +323,8 @@ The EEprom-Updates were made several times during the lots of test in last days.
 1. Changed `/boot/cmdline.txt` starts now with `usb-storage.quirks=125f:a88a:u boot_delay=20`.
 1. Changed `/etc/fstab` with Part-UUID from SD-Card for `/boot` and Part-UUID of SSD for ´/´.
 
+Then continuing with expanding partition and filesystem as on jamesachambers.
+Then `apt dist-upgrade -y` and then we run the `raspi-config` for local time and a nice hostname.
 
 
 

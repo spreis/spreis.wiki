@@ -283,7 +283,7 @@ pi@w4home:/media/pi/rootfs/tmp $ dd of=/dev/zero if=test.bin bs=10M
 
 Writing is ten times faster than over USB2 while reading speed does not increase.
 
-## James Cambers
+## James Chambers
 
 Trying https://jamesachambers.com/raspberry-pi-4-usb-boot-config-guide-for-ssd-flash-drives/
 
@@ -307,7 +307,7 @@ https://peyanski.com/official-raspberry-pi-4-usb-boot/
 The is a list of USB-SSDs which worked.
 Unfortunately my ADATA is not listed.
 
-## James Cambers - 2nd try
+## James Chambers - 2nd try
 
 Trying https://jamesachambers.com/raspberry-pi-4-usb-boot-config-guide-for-ssd-flash-drives/
 
@@ -325,6 +325,9 @@ The EEprom-Updates were made several times during the lots of test in last days.
 
 Then continuing with expanding partition and filesystem as on jamesachambers.
 Then `apt dist-upgrade -y` and then we run the `raspi-config` for local time and a nice hostname.
+
+### Success
+Now it works with the SD-Card serving the `/boot`-Partition and the Linux runs on SSD ´/´.
 
 
 

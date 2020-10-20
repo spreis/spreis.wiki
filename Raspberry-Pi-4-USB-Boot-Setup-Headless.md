@@ -296,6 +296,9 @@ Bus 001 Device 002: ID 2109:3431 VIA Labs, Inc. Hub
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ``` 
 Tried the thing with the quirk and additionally with `boot_delay=20` in `cmdline.txt`.
+```
+usb-storage.quirks=125f:a88a:u boot_delay=20
+```
 ### Still no success
 
 ## Kiril Peyanski on 17/06/2020
